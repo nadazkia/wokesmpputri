@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { motion } from 'framer-motion';
 import {
   BookOpen, ScrollText, Brain, PersonStanding, Paintbrush,
   Users, Volleyball, ChevronLeft, ChevronRight, Trophy, Group, UserRoundPlus
@@ -7,13 +7,15 @@ import {
 import CategoryCard from './CategoryCard';
 import { SITE_CONFIG } from '../config/siteConfig';
 
-
 const Categories = () => {
-  // Filter jenjang: 'ALL' | 'SD' | 'SMP'
   const [selectedLevel, setSelectedLevel] = useState('ALL');
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Daftar Resmi Kompetisi Wonderkind Festival
+  // ── Swipe / drag state
+  const dragStartX = useRef(null);
+  const isDragging  = useRef(false);
+
+  // ── Daftar Resmi Kompetisi Wonderkind Festival
   const rawCategories = [
     {
       id: 'mewarnai',
@@ -40,7 +42,6 @@ const Categories = () => {
       mascot: '/img/maskot/mhq.png',
       bookUrl: 'https://drive.google.com/uc?export=download&id=1MNKmi9QNF5k1ZGYfc4mKsW5Tj0Co9Ilm',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba MHQ* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
-
     },
     {
       id: 'dongeng',
@@ -67,7 +68,6 @@ const Categories = () => {
       mascot: '/img/maskot/lccu.png',
       bookUrl: 'https://drive.google.com/uc?export=download&id=1cFJ0G9MOUFvpoepUTO2Iv23Pos8dCAYw',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba LCCU* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
-
     },
     {
       id: 'pantonim',
@@ -94,7 +94,6 @@ const Categories = () => {
       mascot: '/img/maskot/tari-tradisional.png',
       bookUrl: 'https://drive.google.com/uc?export=download&id=1Z9gv8DjgW5TQgkCjDPsRnNKI0OVYXWre',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Tari Tradisional SD* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
-
     },
     {
       id: 'basket',
@@ -108,7 +107,6 @@ const Categories = () => {
       mascot: '/img/maskot/basket.png',
       bookUrl: 'https://drive.google.com/uc?export=download&id=16Vc8WqFmj2tSOaPAHnrpl3r8cElp2_X-',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Basket* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
-
     },
     {
       id: 'paskibra',
@@ -122,7 +120,6 @@ const Categories = () => {
       mascot: '/img/maskot/paskibra.png',
       bookUrl: 'https://drive.google.com/uc?export=download&id=1dIqUWmnSHjBtk15ZrFv38F9tbGAi6fBG',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Paskibra* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
-
     },
     {
       id: 'tari-tradisional-smp',
@@ -136,7 +133,6 @@ const Categories = () => {
       mascot: '/img/maskot/tari-tradisional.png',
       bookUrl: 'https://drive.google.com/uc?export=download&id=1hga9gchR2XjdmnK9AddIDTRZrC7FaJfc',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Tari Tradisional SMP/MTs* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
-
     },
     {
       id: 'pramuka',
@@ -153,7 +149,6 @@ const Categories = () => {
     }
   ];
 
-  // Filter daftar lomba berdasarkan jenjang aktif
   const filteredCategories = rawCategories.filter((cat) => {
     if (selectedLevel === 'ALL') return true;
     if (selectedLevel === 'SD') return cat.level === 'SD' || cat.level === 'ALL';
@@ -161,20 +156,22 @@ const Categories = () => {
     return true;
   });
 
-  // Reset index jika melebihi panjang data terfilter
+  // Reset ke 0 saat filter berubah
   useEffect(() => {
     setActiveIndex(0);
   }, [selectedLevel]);
 
+  const total = filteredCategories.length;
+
   const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev === 0 ? filteredCategories.length - 1 : prev - 1));
-  }, [filteredCategories.length]);
+    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+  }, [total]);
 
   const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === filteredCategories.length - 1 ? 0 : prev + 1));
-  }, [filteredCategories.length]);
+    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
+  }, [total]);
 
-  // Keyboard navigation untuk aksesibilitas
+  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowLeft') handlePrev();
@@ -183,6 +180,31 @@ const Categories = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handlePrev, handleNext]);
+
+  // ── Touch swipe handler khusus perangkat sentuh (HP/Tablet/iPad)
+  // Menggunakan touch events murni dengan touch-action: pan-y agar scroll vertikal lancar
+  const handleTouchStart = (e) => {
+    dragStartX.current = e.touches[0].clientX;
+    isDragging.current = true;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!isDragging.current || dragStartX.current === null) return;
+    const endX = e.changedTouches[0].clientX;
+    const diff = dragStartX.current - endX;
+    // Ambang batas swipe 45px
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) handleNext();
+      else handlePrev();
+    }
+    dragStartX.current = null;
+    isDragging.current = false;
+  };
+
+  const handleTouchCancel = () => {
+    dragStartX.current = null;
+    isDragging.current = false;
+  };
 
   return (
     <section id="categories" className="py-24 relative overflow-hidden">
@@ -209,9 +231,7 @@ const Categories = () => {
             Geser kartu ke samping untuk melihat detail kompetisi beserta buku panduan resmi.
           </p>
 
-          {/* ====================================================================
-              SEGMENTED CONTROL / FILTER JENJANG SD DAN SMP
-              ==================================================================== */}
+          {/* Segmented Control Filter */}
           <div className="inline-flex p-1.5 mt-8 bg-gray-100/90 backdrop-blur-md rounded-2xl border border-gray-200/80 shadow-inner">
             <button
               onClick={() => setSelectedLevel('ALL')}
@@ -246,10 +266,11 @@ const Categories = () => {
         </motion.div>
 
         {/* ====================================================================
-            CAROUSEL HORIZONTAL 3D DENGAN EFEK PERSPEKTIF
-            Kartu aktif di tengah paling menonjol, kartu kiri/kanan mengecil 3D
+            CAROUSEL — Pure CSS Transform (No AnimatePresence mount/unmount)
+            Semua kartu tetap di-render, hanya posisi yang berubah via translateX.
+            Ini mencegah flicker/kedipan di mobile karena tidak ada unmount/mount.
             ==================================================================== */}
-        <div className="relative w-full overflow-visible py-6 md:py-10">
+        <div className="relative w-full py-6 md:py-10 select-none">
 
           {/* Navigasi Panah Kiri */}
           <button
@@ -269,96 +290,70 @@ const Categories = () => {
             <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
-          {/* 3D Carousel Stage */}
+          {/* Stage: Card Carousel dengan posisi tepat di tengah-tengah section & overflow-visible */}
           <div
-            className="relative h-[530px] md:h-[500px] flex items-center justify-center perspective-[1200px]"
+            className="relative min-h-[620px] md:min-h-[580px] w-full flex items-center justify-center overflow-visible"
+            style={{ perspective: '1200px', touchAction: 'pan-y' }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchCancel}
           >
-            <AnimatePresence initial={false} mode="sync">
-              {filteredCategories.map((cat, idx) => {
-                // Hitung offset relatif terhadap kartu aktif
-                let offset = idx - activeIndex;
+            {filteredCategories.map((cat, idx) => {
+              const offset = idx - activeIndex;
+              // Tangani wrap-around untuk kartu sebelum/sesudah batas
+              let visualOffset = offset;
+              if (offset < -1 && idx === 0 && activeIndex === total - 1) visualOffset = 1;
+              else if (offset > 1 && idx === total - 1 && activeIndex === 0) visualOffset = -1;
 
-                // Tangani wrap-around visual sederhana untuk item yang berdekatan
-                if (offset < -1 && idx === 0 && activeIndex === filteredCategories.length - 1) {
-                  offset = 1;
-                } else if (offset > 1 && idx === filteredCategories.length - 1 && activeIndex === 0) {
-                  offset = -1;
-                }
+              const isActive = visualOffset === 0;
+              const isLeft   = visualOffset === -1;
+              const isRight  = visualOffset === 1;
 
-                const isActive = offset === 0;
-                const isLeft = offset === -1;
-                const isRight = offset === 1;
+              // Kartu jauh: tetap di-render tapi tidak terlihat (opacity 0, pointer-events none)
+              const isVisible = isActive || isLeft || isRight;
 
-                // Hanya render kartu aktif dan tetangga terdekatnya untuk efisiensi performa 60fps
-                if (!isActive && !isLeft && !isRight) {
-                  return null;
-                }
+              const translateX = isActive ? '0%' : isLeft ? '-55%' : isRight ? '55%' : (visualOffset < 0 ? '-110%' : '110%');
+              const scale      = isActive ? 1 : isVisible ? 0.86 : 0.75;
+              const opacity    = isActive ? 1 : isLeft || isRight ? 0.65 : 0;
+              const rotateY    = isLeft ? 16 : isRight ? -16 : 0;
+              const zIdx       = isActive ? 30 : isVisible ? 20 : 10;
 
-                // Variasi kalkulasi 3D transform
-                let xPosition = '0%';
-                let rotateY = 0;
-                let scale = 1;
-                let zIndex = 30;
-                let opacity = 1;
-
-                if (isLeft) {
-                  xPosition = '-55%';
-                  rotateY = 16;
-                  scale = 0.86;
-                  zIndex = 20;
-                  opacity = 0.65;
-                } else if (isRight) {
-                  xPosition = '55%';
-                  rotateY = -16;
-                  scale = 0.86;
-                  zIndex = 20;
-                  opacity = 0.65;
-                }
-
-                return (
-                  <motion.div
-                    key={cat.id}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{
-                      opacity,
-                      scale,
-                      x: xPosition,
-                      rotateY,
-                      zIndex,
-                    }}
-                    exit={{ opacity: 0, scale: 0.75 }}
-                    transition={{
-                      type: 'spring',
-                      stiffness: 260,
-                      damping: 24,
-                    }}
-                    onClick={() => {
-                      if (!isActive) setActiveIndex(idx);
-                    }}
-                    drag={isActive ? 'x' : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    onDragEnd={(_e, { offset: dragOffset, velocity }) => {
-                      if (dragOffset.x > 40 || velocity.x > 300) {
-                        handlePrev();
-                      } else if (dragOffset.x < -40 || velocity.x < -300) {
-                        handleNext();
-                      }
-                    }}
+              return (
+                <div
+                  key={cat.id}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    zIndex: zIdx,
+                    pointerEvents: isVisible ? 'auto' : 'none',
+                  }}
+                >
+                  <div
+                    onClick={() => { if (!isActive && isVisible) setActiveIndex(idx); }}
                     style={{
-                      position: 'absolute',
+                      transform: `translateX(${translateX}) scale(${scale}) rotateY(${rotateY}deg)`,
+                      opacity,
+                      transition: 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease',
                       transformStyle: 'preserve-3d',
-                      cursor: isActive ? 'grab' : 'pointer',
+                      willChange: 'transform, opacity',
+                      cursor: isActive ? 'default' : (isVisible ? 'pointer' : 'default'),
                     }}
                     className="w-full max-w-sm md:max-w-md px-2"
                   >
                     <CategoryCard category={cat} isActive={isActive} />
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Indikator Posisi Carousel (Dots) */}
+          {/* Indikator Dots */}
           <div className="flex items-center justify-center gap-2 mt-8">
             {filteredCategories.map((_, i) => (
               <button
@@ -374,7 +369,7 @@ const Categories = () => {
           </div>
 
           <div className="text-center text-xs text-gray-400 mt-2 font-mono">
-            {activeIndex + 1} dari {filteredCategories.length} cabang lomba • Geser kartu atau gunakan tombol panah
+            {activeIndex + 1} dari {total} cabang lomba • Geser kartu atau gunakan tombol panah
           </div>
         </div>
 

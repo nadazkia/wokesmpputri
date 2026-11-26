@@ -21,3 +21,13 @@ A @ 153.92.8.148
 
 DNS Record
 AAAA @ 2a02:4780:6:2080:0:253d:8267:3 TTL 1800
+
+
+Berikan saran-saran kamu terhadap masalah-masalah berikut, kemudian kamu akan perbaiki jika saya sudah setuju untuk diperbaiki. Jadi kamu harus bertanya dulu ya setelah menyampaikan saran.
+1. Saya ingin loading di awal ditambahkan durasinya menjadi 2 detik dan tambahkan animasi pada logo selama loading. Misal logonya memantul perlahan saat loading.
+2. Buatkan live countdown menuju tanggal pelaksanaan wonderkind festival pada Hero. Kemudian countdown tersebut akan hilang jika sudah tanggal hari ini adalah tanggal pelaksanaan.
+3. Perbaiki sistem tiket dan merch, terutama pada admin. Masih ada yang error. Scanner masih mendeteksi belum lunas padahal sudah di klik tombol lunas. Kemudian Ketika tombol lunas sudah di klik, kemudian di refresh, malah Kembali lagi menjadi belum lunas. tolong kamu bantu analisis bagian mana saja yang masih perlu di perbaiki kemudian perbaiki satu per satu dengan menunggu konfirmasi dari saya.
+4. Ada masalah jika menggunakan mobile (HP, Tablet, Ipad), saat card lomba di swipe maka card seperti refresh, sehingga tidak mulus Ketika di swipe. saya ingin bisa berjalan mulus tanpa ada kedipan.
+5. saya ingin website ini memiliki efek parallax Ketika di scroll. Saat ini aplikasi masih terlihat biasa saja dan monoton.
+6. saya ingin menampilkan logo-logo sponsor dan media partner yang wonderkind festival tahun sebelumnya. gimana saran design web yang bagus untuk menampilkan logo-logo tersebut supaya pihak sponsor dan media partner merasa terbantu dan Bahagia.
+7. Saya juga ingin menampilkan dokumentasi-dokumentasi wonderkind festival tahun sebelumnya untuk menarik perhatian pengunjung web terhadap kegiatan wonderkind festival.

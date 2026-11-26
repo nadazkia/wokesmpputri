@@ -23,6 +23,8 @@ const AdminDashboard = ({ currentUser, onLogout, onBackToSite }) => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [filterPayment, setFilterPayment] = useState('all');
   const [filterTicketStatus, setFilterTicketStatus] = useState('all');
+  // State untuk menampilkan feedback operasi (lunas/batal)
+  const [actionLoading, setActionLoading] = useState(null); // ticket_code atau order_id yang sedang diproses
 
   const fetchData = async () => {
     setLoading(true);
@@ -42,23 +44,33 @@ const AdminDashboard = ({ currentUser, onLogout, onBackToSite }) => {
   }, []);
 
   const handleUpdatePayment = async (orderId, status) => {
-    const { error } = await updateOrderStatus(orderId, { paymentStatus: status });
-    if (!error) {
-      setOrders(orders.map(o => o.id === orderId ? { ...o, payment_status: status } : o));
+    setActionLoading(orderId);
+    const { data, error } = await updateOrderStatus(orderId, { paymentStatus: status });
+    if (!error && data) {
+      // Re-fetch dari DB agar state benar-benar sesuai database
+      await fetchData();
+      // Perbarui juga selectedOrder jika modal masih terbuka
       if (selectedOrder && selectedOrder.id === orderId) {
-        setSelectedOrder({ ...selectedOrder, payment_status: status });
+        setSelectedOrder(prev => ({ ...prev, payment_status: status }));
       }
+    } else {
+      alert('Gagal memperbarui status pesanan. Periksa koneksi Supabase dan RLS policy tabel orders.');
     }
+    setActionLoading(null);
   };
 
   const handleUpdateOrderStatus = async (orderId, status) => {
-    const { error } = await updateOrderStatus(orderId, { orderStatus: status });
-    if (!error) {
-      setOrders(orders.map(o => o.id === orderId ? { ...o, order_status: status } : o));
+    setActionLoading(orderId + '-os');
+    const { data, error } = await updateOrderStatus(orderId, { orderStatus: status });
+    if (!error && data) {
+      await fetchData();
       if (selectedOrder && selectedOrder.id === orderId) {
-        setSelectedOrder({ ...selectedOrder, order_status: status });
+        setSelectedOrder(prev => ({ ...prev, order_status: status }));
       }
+    } else {
+      alert('Gagal memperbarui status pengerjaan. Periksa koneksi Supabase.');
     }
+    setActionLoading(null);
   };
 
   // Statistik
@@ -333,16 +345,24 @@ const AdminDashboard = ({ currentUser, onLogout, onBackToSite }) => {
                             {t.payment_status !== 'lunas' ? (
                               <Button
                                 size="sm"
+                                disabled={actionLoading === t.ticket_code}
                                 onClick={async () => {
-                                  await verifyTicketPayment(t.ticket_code, 'lunas');
-                                  setTickets(tickets.map(item => item.ticket_code === t.ticket_code ? { ...item, payment_status: 'lunas' } : item));
+                                  setActionLoading(t.ticket_code);
+                                  const result = await verifyTicketPayment(t.ticket_code, 'lunas');
+                                  if (result.success) {
+                                    // Re-fetch agar tampilan selalu sinkron dengan database
+                                    await fetchData();
+                                  } else {
+                                    alert(`Gagal memperbarui tiket ${t.ticket_code}.\nError: ${result.error}\n\nPastikan RLS policy tabel "tickets" mengizinkan UPDATE oleh admin.`);
+                                  }
+                                  setActionLoading(null);
                                 }}
-                                className="h-7 text-xs bg-green-600 hover:bg-green-700 text-white"
+                                className="h-7 text-xs bg-green-600 hover:bg-green-700 text-white disabled:opacity-60"
                               >
-                                Tandai Lunas
+                                {actionLoading === t.ticket_code ? 'Memproses...' : 'Tandai Lunas'}
                               </Button>
                             ) : (
-                              <span className="text-xs text-green-600 font-bold">Terverifikasi</span>
+                              <span className="text-xs text-green-600 font-bold">Terverifikasi ✓</span>
                             )}
                           </td>
                         </tr>
@@ -578,15 +598,18 @@ const AdminDashboard = ({ currentUser, onLogout, onBackToSite }) => {
               <span className="text-xs font-bold text-gray-700 uppercase tracking-wider block">Verifikasi Pembayaran:</span>
               <div className="grid grid-cols-2 gap-2">
                 <Button
+                  disabled={actionLoading === selectedOrder.id || selectedOrder.payment_status === 'lunas'}
                   onClick={() => handleUpdatePayment(selectedOrder.id, 'lunas')}
-                  className="bg-green-600 hover:bg-green-700 text-white font-semibold text-xs py-5"
+                  className="bg-green-600 hover:bg-green-700 text-white font-semibold text-xs py-5 disabled:opacity-60"
                 >
-                  <CheckCircle className="w-4 h-4 mr-1.5" /> Tandai Lunas
+                  <CheckCircle className="w-4 h-4 mr-1.5" />
+                  {actionLoading === selectedOrder.id ? 'Memproses...' : 'Tandai Lunas'}
                 </Button>
                 <Button
                   variant="outline"
+                  disabled={actionLoading === selectedOrder.id}
                   onClick={() => handleUpdatePayment(selectedOrder.id, 'dibatalkan')}
-                  className="border-red-300 text-red-600 hover:bg-red-50 font-semibold text-xs py-5"
+                  className="border-red-300 text-red-600 hover:bg-red-50 font-semibold text-xs py-5 disabled:opacity-60"
                 >
                   <XCircle className="w-4 h-4 mr-1.5" /> Batalkan Pesanan
                 </Button>
@@ -598,8 +621,9 @@ const AdminDashboard = ({ currentUser, onLogout, onBackToSite }) => {
                   {['diproses', 'siap_diambil', 'selesai'].map(statusKey => (
                     <button
                       key={statusKey}
+                      disabled={actionLoading === selectedOrder.id + '-os'}
                       onClick={() => handleUpdateOrderStatus(selectedOrder.id, statusKey)}
-                      className={`py-2 px-1 text-xs rounded-lg font-semibold border transition-all capitalize ${
+                      className={`py-2 px-1 text-xs rounded-lg font-semibold border transition-all capitalize disabled:opacity-60 ${
                         selectedOrder.order_status === statusKey
                           ? 'bg-wk-darkRed text-white border-wk-darkRed'
                           : 'bg-white text-gray-700 hover:bg-gray-100 border-gray-200'

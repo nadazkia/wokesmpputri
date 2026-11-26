@@ -118,4 +118,33 @@ body {
   .delay-1000 {
     animation-delay: 1000ms;
   }
+
+  /* Parallax utility — will-change untuk optimasi GPU */
+  .will-change-transform {
+    will-change: transform;
+  }
+}
+
+/* ==============================================================================
+   PARALLAX SECTION — Animasi fade-rise saat section masuk viewport
+   Digunakan bersama framer-motion whileInView, mempertegas efek scroll
+   ============================================================================== */
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tambahan: smooth scroll hanya untuk navigasi (bukan global agar tidak bertabrakan dgn parallax) */
+html {
+  scroll-behavior: smooth;
+}
+* {
+  /* Reset dari global agar parallax CSS transform tidak terpengaruh scroll-behavior */
+  scroll-behavior: inherit;
 }

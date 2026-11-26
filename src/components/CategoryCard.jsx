@@ -27,7 +27,7 @@ const CategoryCard = ({ category, isActive = true }) => {
   };
 
   return (
-    <div className="relative w-full max-w-md mx-auto select-none overflow-visible pt-10 px-2 pb-4">
+    <div className="relative w-full max-w-md mx-auto select-none overflow-visible pt-4 px-2 pb-2">
       {/* ====================================================================
           MASKOT BERBEDA MENGAMBANG DI TEPI KARTU (Protruding & Floating)
           pointer-events: none memastikan maskot TIDAK menutupi tombol/klik
@@ -35,13 +35,13 @@ const CategoryCard = ({ category, isActive = true }) => {
 
       {/* Main Card Body */}
       <div
-        className={`bg-white rounded-3xl overflow-hidden transition-all duration-300 border-2 relative z-10 ${isActive
+        className={`bg-white rounded-3xl overflow-visible transition-all duration-300 border-2 relative z-10 ${isActive
           ? 'shadow-[0_20px_50px_rgba(93,19,19,0.2)] border-wk-gold'
           : 'shadow-lg border-wk-orange/20 opacity-90'
           }`}
       >
         {/* Header Strip with Category Gradient */}
-        <div className={`h-3 bg-gradient-to-r ${category.color}`} />
+        <div className={`h-3 rounded-t-[22px] bg-gradient-to-r ${category.color}`} />
 
         <div className="p-6 md:p-8">
           {/* Top Row: Icon & Level Badge */}

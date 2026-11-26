@@ -282,7 +282,17 @@ export const checkInTicket = async (ticketCode, checkedInBy = 'Panitia Gate') =>
           .eq('checked_in', false)
           .select();
 
-        if (!updateErr && updatedRows && updatedRows.length > 0) {
+        if (updateErr) {
+          console.error('[CheckIn Supabase Error]:', updateErr);
+          return {
+            success: false,
+            status: 'DB_ERROR',
+            ticket,
+            message: `Gagal memperbarui status check-in ke database: ${updateErr.message || 'Izin akses ditolak RLS'}.`
+          };
+        }
+
+        if (updatedRows && updatedRows.length > 0) {
           const updatedTicket = updatedRows[0];
           // Sinkronisasi ke LocalStorage
           const local = getLocalTickets();
@@ -294,7 +304,7 @@ export const checkInTicket = async (ticketCode, checkedInBy = 'Panitia Gate') =>
             ticket: updatedTicket,
             message: `CHECK-IN BERHASIL! Selamat datang, ${updatedTicket.buyer_name} (${updatedTicket.ticket_type}).`
           };
-        } else if (!updateErr && (!updatedRows || updatedRows.length === 0)) {
+        } else {
           // 0 baris diperbarui menandakan tiket sudah di-check-in oleh gate lain tepat beberapa milidetik sebelumnya
           return {
             success: false,
@@ -394,24 +404,59 @@ export const getAllTickets = async () => {
 
 /**
  * Verifikasi Status Pembayaran Tiket (Admin)
+ * — Diperbaiki: gunakan .select() agar tahu apakah update benar-benar tersimpan di DB
+ * — Kembalikan { success, data, error } agar caller bisa menangani kegagalan
  */
 export const verifyTicketPayment = async (ticketCode, status = 'lunas') => {
   const code = ticketCode.trim().toUpperCase();
 
   if (isSupabaseConfigured) {
     try {
-      await supabase
+      const { data, error } = await supabase
         .from('tickets')
-        .update({ payment_status: status })
-        .eq('ticket_code', code);
+        .update({
+          payment_status: status,
+          ...(status === 'lunas' ? { verified_at: new Date().toISOString() } : {}),
+        })
+        .eq('ticket_code', code)
+        .select();
+
+      if (error) {
+        console.error('[verifyTicketPayment] Supabase error:', error);
+        return { success: false, data: null, error: error.message };
+      }
+
+      if (!data || data.length === 0) {
+        return {
+          success: false,
+          data: null,
+          error: 'Tiket tidak ditemukan di database Supabase atau izin UPDATE ditolak oleh RLS.'
+        };
+      }
+
+      const updatedRow = data[0];
+
+      // Sinkronisasi ke LocalStorage supaya offline fallback juga mutakhir
+      const local = getLocalTickets();
+      saveLocalTickets(
+        local.map(t =>
+          t.ticket_code.toUpperCase() === code ? { ...t, payment_status: status } : t
+        )
+      );
+
+      return { success: true, data: updatedRow, error: null };
     } catch (e) {
-      console.error(e);
+      console.error('[verifyTicketPayment] Exception:', e);
+      return { success: false, data: null, error: e.message };
     }
   }
 
+  // Fallback offline: update LocalStorage saja
   const local = getLocalTickets();
-  const updated = local.map(t => t.ticket_code.toUpperCase() === code ? { ...t, payment_status: status } : t);
+  const updated = local.map(t =>
+    t.ticket_code.toUpperCase() === code ? { ...t, payment_status: status } : t
+  );
   saveLocalTickets(updated);
 
-  return { success: true };
+  return { success: true, data: null, error: null };
 };

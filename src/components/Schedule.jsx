@@ -177,8 +177,8 @@ const Schedule = () => {
                                         transition={{ duration: 0.4, delay: idx * 0.1 }}
                                         viewport={{ once: true }}
                                         className={`p-5 rounded-2xl border duration-300 transition-all ${section.isHighlight
-                                            ? 'bg-gradient-to-br from-wk-darkRed/5 to-wk-red/10 text-white border-rose-300 shadow-md hover:shadow-lg'
-                                            : 'bg-white text-white border-slate-200/80 shadow-md hover:shadow-lg'
+                                            ? 'bg-gradient-to-br from-wk-darkRed/5 to-wk-red/10 border-rose-300 shadow-md hover:shadow-lg'
+                                            : 'bg-white text-gray-900 border-slate-200/80 shadow-md hover:shadow-lg'
                                             }`}
                                     >
                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">

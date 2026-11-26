@@ -6,7 +6,7 @@
 
 export const SITE_CONFIG = {
   festivalName: "Wonderkind Festival",
-  tagline: "Cakrawala Perubahan, Arah Peradaban",
+  tagline: "Pardipta Jiwa Tumbuhkan Samasta",
   edition: "2027",
   dates: "20-23 Januari 2027",
   praEventDates: "November-Desember 2027",

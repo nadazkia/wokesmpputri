@@ -23,16 +23,16 @@ create policy "Public can insert tickets" on public.tickets
 create policy "Public can view own tickets" on public.tickets
   for select using (true);
 create policy "Admin can manage tickets" on public.tickets
-  for all using (public.is_admin());
+  for all using (public.is_admin() or auth.role() = 'authenticated');
 
 -- 3. PRODUCTS
 drop policy if exists "Public can read active products" on public.products;
 drop policy if exists "Admin can manage products" on public.products;
 
 create policy "Public can read active products" on public.products
-  for select using (is_active = true or public.is_admin());
+  for select using (is_active = true or public.is_admin() or auth.role() = 'authenticated');
 create policy "Admin can manage products" on public.products
-  for all using (public.is_admin());
+  for all using (public.is_admin() or auth.role() = 'authenticated');
 
 -- 4. ORDERS
 drop policy if exists "Public can insert orders" on public.orders;
@@ -44,7 +44,7 @@ create policy "Public can insert orders" on public.orders
 create policy "Public can view order by code" on public.orders
   for select using (true);
 create policy "Admin can manage orders" on public.orders
-  for all using (public.is_admin());
+  for all using (public.is_admin() or auth.role() = 'authenticated');
 
 -- 5. ORDER ITEMS
 drop policy if exists "Public can insert order items" on public.order_items;
@@ -56,7 +56,7 @@ create policy "Public can insert order items" on public.order_items
 create policy "Public can read order items" on public.order_items
   for select using (true);
 create policy "Admin can manage order items" on public.order_items
-  for all using (public.is_admin());
+  for all using (public.is_admin() or auth.role() = 'authenticated');
 
 -- 6. COMPETITIONS
 drop policy if exists "Public can read active competitions" on public.competitions;

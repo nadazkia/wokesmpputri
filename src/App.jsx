@@ -40,7 +40,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1500);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -130,8 +130,8 @@ function App() {
           <Categories />
           <CompetitionDetails />
           <Schedule />
-          {/* <TicketSection /> */}
-          {/* <Merchandise /> */}
+          {/* <TicketSection />
+          <Merchandise /> */}
           <SponsorSection />
           <FAQ />
           <CTA />
