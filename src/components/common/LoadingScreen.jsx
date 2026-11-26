@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SITE_CONFIG } from '../../config/siteConfig';
+
 
 const LoadingScreen = () => {
   return (
@@ -53,10 +55,10 @@ const LoadingScreen = () => {
           className="text-center px-4"
         >
           <h1 className="text-xl md:text-2xl font-bold tracking-wider text-wk-gold font-poppins uppercase">
-            WONDERKIND FESTIVAL
+            {SITE_CONFIG.festivalName}
           </h1>
           <p className="text-xs md:text-sm text-wk-lightOrange/80 tracking-widest mt-1">
-            Cakrawala Perubahan, Arah Peradaban
+            {SITE_CONFIG.tagline}
           </p>
         </motion.div>
 

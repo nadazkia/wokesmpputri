@@ -111,6 +111,7 @@ function App() {
           name="description"
           content={`${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}: ${SITE_CONFIG.tagline} Timeline: ${SITE_CONFIG.dates}`}
         />
+        <link rel="icon" href="/favicon.ico" />
       </Helmet>
 
       {/* Loading Screen Awal dengan Transisi Halus */}
