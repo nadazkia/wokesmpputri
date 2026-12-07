@@ -2,7 +2,8 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   BookOpen, ScrollText, Brain, PersonStanding, Paintbrush,
-  Users, Volleyball, ChevronLeft, ChevronRight, Trophy, Group, UserRoundPlus
+  Users, Volleyball, ChevronLeft, ChevronRight, Trophy, Group, UserRoundPlus,
+  Share2, Copy, Check
 } from 'lucide-react';
 import CategoryCard from './CategoryCard';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -10,6 +11,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 const Categories = () => {
   const [selectedLevel, setSelectedLevel] = useState('ALL');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   // ── Swipe / drag state
   const dragStartX = useRef(null);
@@ -368,8 +370,41 @@ const Categories = () => {
             ))}
           </div>
 
-          <div className="text-center text-xs text-gray-400 mt-2 font-mono">
+          <div className="text-center text-xs text-gray-500 mt-2 font-mono">
             {activeIndex + 1} dari {total} cabang lomba • Geser kartu atau gunakan tombol panah
+          </div>
+
+          {/* Share Bar untuk memperluas jangkauan ke grup sekolah / wali murid */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 bg-white/85 backdrop-blur-sm border border-wk-pink/25 rounded-2xl px-5 py-3.5 max-w-xl mx-auto shadow-xs">
+            <span className="text-xs font-semibold text-wk-plum text-center sm:text-left">
+              Ajak sekolah atau temanmu ikut lomba:
+            </span>
+            <div className="flex items-center gap-2 flex-wrap justify-center">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `Yuk ikut lomba di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition} (${SITE_CONFIG.dates}) di ${SITE_CONFIG.schoolName}! Info lomba SD & SMP, juknis, dan jadwal lengkap cek di: ${typeof window !== 'undefined' ? window.location.origin + '#categories' : ''}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors shadow-xs"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                Bagikan ke WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  const shareUrl = `${window.location.origin}${window.location.pathname}#categories`;
+                  navigator.clipboard?.writeText(shareUrl);
+                  setCopiedLink(true);
+                  setTimeout(() => setCopiedLink(false), 2000);
+                }}
+                className="inline-flex items-center gap-1.5 bg-white hover:bg-wk-pink/10 border border-wk-pink/40 text-wk-magenta text-xs font-bold px-3.5 py-2 rounded-full transition-colors"
+              >
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedLink ? 'Link Tersalin!' : 'Salin Link'}
+              </button>
+            </div>
           </div>
         </div>
 

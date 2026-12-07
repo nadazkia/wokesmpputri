@@ -70,7 +70,7 @@ export const sanitizeTicketCode = (raw) => {
 };
 
 /**
- * Generate Kode Tiket Unik: TKT-2026-XXXXXX
+ * Generate Kode Tiket Unik: TKT-2027-XXXXXX
  * Menggunakan alfabet anti-ambigu (tanpa angka 0/huruf O, angka 1/huruf I)
  */
 export const generateTicketCode = () => {
@@ -79,7 +79,7 @@ export const generateTicketCode = () => {
   for (let i = 0; i < 6; i++) {
     random += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  return `TKT-2026-${random}`;
+  return `TKT-${SITE_CONFIG.edition}-${random}`;
 };
 
 // Fallback LocalStorage untuk simulasi offline
@@ -140,7 +140,7 @@ export const orderTickets = async ({ buyer, ticketPackage, quantity = 1 }) => {
 
   // Susun teks konfirmasi WhatsApp
   const waMessage = 
-`*[PEMESANAN TIKET FESTIVAL — WONDERKIND 2026]*
+`*[PEMESANAN TIKET FESTIVAL — WONDERKIND ${SITE_CONFIG.edition}]*
 Assalamu'alaikum Warahmatullahi Wabarakatuh,
 
 Halo Panitia Wonderkind Festival, saya ingin memesan tiket:

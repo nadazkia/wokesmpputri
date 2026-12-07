@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, FileText, MapPin, Ticket } from 'lucide-react';
+import { Award, FileText, MapPin, Ticket, ExternalLink } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 const CompetitionDetails = () => {
@@ -80,11 +80,22 @@ const CompetitionDetails = () => {
                             <ul className="space-y-3">
                                 {detail.items.map((item, idx) => (
                                     <li key={idx} className="flex items-start">
-                                        <div className="w-2 h-2 bg-wk-red rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                        <div className="w-2 h-2 bg-wk-pink rounded-full mt-2 mr-3 flex-shrink-0"></div>
                                         <span className="text-gray-600">{item}</span>
                                     </li>
                                 ))}
                             </ul>
+                            {index === 0 && (
+                                <a
+                                    href={SITE_CONFIG.socialMedia.maps}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-wk-magenta hover:text-wk-plum underline underline-offset-4 transition-colors"
+                                >
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                    Buka Lokasi di Google Maps
+                                </a>
+                            )}
                         </motion.div>
                     ))}
                 </div>

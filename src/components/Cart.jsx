@@ -147,6 +147,8 @@ const Cart = () => {
                                                             (item.selectedImage || item.imgName)
                                                         }
                                                         alt={item.name}
+                                                        loading="lazy"
+                                                        decoding="async"
                                                         className="w-full h-full object-cover"
                                                     />
                                                 </div>

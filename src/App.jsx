@@ -20,6 +20,7 @@ import AdminLogin from "./components/admin/AdminLogin";
 import AdminDashboard from "./components/admin/AdminDashboard";
 import GlobalBackground from "./components/common/GlobalBackground";
 import LoadingScreen from "./components/common/LoadingScreen";
+import FloatingQuickActions from "./components/common/FloatingQuickActions";
 import { getCurrentUser, onAuthStateChange } from "./services/authService";
 import { SITE_CONFIG } from "./config/siteConfig";
 
@@ -34,16 +35,32 @@ function App() {
     );
   });
   const [currentUser, setCurrentUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => {
+    try {
+      return !sessionStorage.getItem('wk_loaded_once');
+    } catch {
+      return true;
+    }
+  });
 
-  // Inisialisasi awal & loading screen halus
+  const handleDismissLoading = () => {
+    setIsLoading(false);
+    try {
+      sessionStorage.setItem('wk_loaded_once', '1');
+    } catch {
+      // Abaikan jika sessionStorage tidak tersedia
+    }
+  };
+
+  // Inisialisasi awal & loading screen halus (hanya tampil pada kunjungan pertama per sesi)
   useEffect(() => {
+    if (!isLoading) return undefined;
     const timer = setTimeout(() => {
-      setIsLoading(false);
+      handleDismissLoading();
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -104,19 +121,22 @@ function App() {
   return (
     <CartProvider>
       <Helmet>
+        <html lang="id" />
         <title>
-          {SITE_CONFIG.festivalName} SMPIT DQM Putri {SITE_CONFIG.edition} | Lomba SD & SMP
+          {SITE_CONFIG.festivalName} SMPIT DQM Putri {SITE_CONFIG.edition} | Lomba SD & SMP - {SITE_CONFIG.schoolName}
         </title>
         <meta
           name="description"
-          content={`${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}: ${SITE_CONFIG.tagline} Timeline: ${SITE_CONFIG.dates}`}
+          content={`${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}: ${SITE_CONFIG.tagline}. Kompetisi pelajar SD/MI & SMP/MTs, Wonder Talk, dan Wonder Concert pada ${SITE_CONFIG.dates} di ${SITE_CONFIG.schoolName}.`}
         />
+        <meta property="og:title" content={`${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition} | Lomba SD & SMP — ${SITE_CONFIG.schoolName}`} />
+        <meta property="og:description" content={`${SITE_CONFIG.tagline}. Timeline: ${SITE_CONFIG.dates}. Daftar lomba & cek juknis resmi sekarang!`} />
         <link rel="icon" href="/favicon.ico" />
       </Helmet>
 
-      {/* Loading Screen Awal dengan Transisi Halus */}
+      {/* Loading Screen Awal dengan Transisi Halus (1x per sesi + tombol Lewati) */}
       <AnimatePresence>
-        {isLoading && <LoadingScreen key="festival-loader" />}
+        {isLoading && <LoadingScreen key="festival-loader" onSkip={handleDismissLoading} />}
       </AnimatePresence>
 
       <div className="min-h-screen relative overflow-x-hidden text-gray-900 selection:bg-wk-gold selection:text-wk-darkRed">
@@ -137,6 +157,7 @@ function App() {
           <FAQ />
           <CTA />
           <Footer />
+          <FloatingQuickActions />
           <Cart />
           <Toaster />
         </div>

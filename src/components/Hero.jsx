@@ -41,13 +41,13 @@ const CountdownBox = ({ value, label }) => (
       initial={{ rotateX: -90, opacity: 0 }}
       animate={{ rotateX: 0, opacity: 1 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="w-16 h-16 md:w-20 md:h-20 bg-wk-pink shadow-[0_8px_20px_rgba(223,115,149,0.35)] backdrop-blur-sm border border-white/25 rounded-xl flex items-center justify-center"
+      className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-wk-pink to-wk-magenta shadow-[0_8px_20px_rgba(223,115,149,0.35)] backdrop-blur-sm border border-white/30 rounded-xl flex items-center justify-center"
     >
-      <span className="text-3xl md:text-4xl font-black text-wk-timerYellow tabular-nums leading-none">
+      <span className="text-3xl md:text-4xl font-black text-wk-timerYellow tabular-nums leading-none drop-shadow-sm">
         {String(value).padStart(2, '0')}
       </span>
     </motion.div>
-    <span className="text-[10px] md:text-xs text-wk-lightOrange/90 font-semibold uppercase tracking-widest mt-1.5">
+    <span className="text-[10px] md:text-xs text-wk-plum font-bold uppercase tracking-widest mt-1.5">
       {label}
     </span>
   </div>
@@ -55,7 +55,7 @@ const CountdownBox = ({ value, label }) => (
 
 // Pemisah titik dua
 const Separator = () => (
-  <span className="text-wk-lime text-2xl font-black self-start mt-3 md:mt-4 select-none">:</span>
+  <span className="text-wk-magenta text-2xl font-black self-start mt-3 md:mt-4 select-none">:</span>
 );
 
 const Hero = () => {
@@ -75,9 +75,9 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover bg-center"
       style={{
-        backgroundImage: `opacity: 0.1; background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url(${process.env.PUBLIC_URL + '/img/background.jpeg'})`,
+        backgroundImage: `linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)), url(${process.env.PUBLIC_URL + '/img/background.jpeg'})`,
       }}
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center will-change-transform">
@@ -90,11 +90,10 @@ const Hero = () => {
           className="flex items-center justify-center mb-6"
         >
 
-          {/* <!-- Unit Identity Pill --> */}
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-wk-pink/30 shadow-xs mb-5">
-            <span class="w-2 h-2 rounded-full bg-wk-pink"></span>
-            <span class="text-xs sm:text-sm font-semibold text-wk-plum">Portal Resmi • SMPIT Darul Qur-an Mulia Putri</span>
-            {/* <span className="text-[#622d53] font-medium">{SITE_CONFIG.dates} • SMPIT Darul Qur-an Mulia</span> */}
+          {/* Unit Identity Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-wk-pink/30 shadow-xs mb-5">
+            <span className="w-2 h-2 rounded-full bg-wk-pink"></span>
+            <span className="text-xs sm:text-sm font-semibold text-wk-plum">Portal Resmi • SMPIT Darul Qur-an Mulia Putri</span>
           </div>
         </motion.div>
 
@@ -127,7 +126,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="max-w-2xl mx-auto text-sm sm:text-lg text-wk-charcoal leading-relaxed mb-8 bg-white/60 backdrop-blur-[2px] rounded-2xl p-4 sm:p-5 border border-white/80 shadow-xs"
         >
-          Event akbar 4 hari (<strong class="text-wk-plum">{SITE_CONFIG.dates}</strong>)! Kompetisi eksternal tingkat <strong class="text-wk-plum">SD/MI</strong> dan <strong class="text-wk-plum">SMP/MTs Putri</strong> dilaksanakan di Pesantren Terpadu Darul Qur-an Mulia Putri, Gunung Sindur, Bogor.
+          Event akbar 4 hari (<strong className="text-wk-plum">{SITE_CONFIG.dates}</strong>)! Kompetisi eksternal tingkat <strong className="text-wk-plum">SD/MI</strong> dan <strong className="text-wk-plum">SMP/MTs Putri</strong> dilaksanakan di Pesantren Terpadu Darul Qur-an Mulia Putri, Gunung Sindur, Bogor.
         </motion.p>
 
         {/* ============================================================
@@ -212,24 +211,24 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.2 }}
-          className="mt-20"
+          className="mt-14"
         >
-          <div className="flex flex-wrap justify-center gap-8 text-wk-white">
-            <div className="text-center">
-              <p className="text-4xl font-bold text-[#de5680]">1500+</p>
-              <p className="text-wk-lightOrange">Audiences</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
+            <div className="bg-white/80 backdrop-blur-sm border border-wk-pink/20 rounded-2xl px-4 py-4 shadow-xs text-center">
+              <p className="text-2xl sm:text-3xl font-extrabold text-wk-magenta">1500+</p>
+              <p className="text-xs sm:text-sm font-semibold text-wk-plum mt-0.5">Audiences</p>
             </div>
-            <div className="text-center">
-              <p className="text-4xl font-bold text-[#de5680]">60+</p>
-              <p className="text-wk-magenta">Sekolah Terdaftar</p>
+            <div className="bg-white/80 backdrop-blur-sm border border-wk-pink/20 rounded-2xl px-4 py-4 shadow-xs text-center">
+              <p className="text-2xl sm:text-3xl font-extrabold text-wk-magenta">60+</p>
+              <p className="text-xs sm:text-sm font-semibold text-wk-plum mt-0.5">Sekolah Terdaftar</p>
             </div>
-            <div className="text-center">
-              <p className="text-4xl font-bold text-[#de5680]">4 Hari</p>
-              <p className="text-wk-magenta">Full Event</p>
+            <div className="bg-white/80 backdrop-blur-sm border border-wk-pink/20 rounded-2xl px-4 py-4 shadow-xs text-center">
+              <p className="text-2xl sm:text-3xl font-extrabold text-wk-magenta">10 Lomba</p>
+              <p className="text-xs sm:text-sm font-semibold text-wk-plum mt-0.5">SD &amp; SMP Eksternal</p>
             </div>
-            <div className="text-center">
-              <p className="text-4xl font-bold text-[#de5680]">Open</p>
-              <p className="text-wk-magenta">Tiket Umum</p>
+            <div className="bg-white/80 backdrop-blur-sm border border-wk-pink/20 rounded-2xl px-4 py-4 shadow-xs text-center">
+              <p className="text-2xl sm:text-3xl font-extrabold text-wk-magenta">4 Hari</p>
+              <p className="text-xs sm:text-sm font-semibold text-wk-plum mt-0.5">{SITE_CONFIG.dates}</p>
             </div>
           </div>
         </motion.div>

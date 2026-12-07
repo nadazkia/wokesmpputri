@@ -66,6 +66,8 @@ const ProductModal = ({ product, onClose }) => {
                             {/* <img alt={product.name} className="w-full h-full object-cover rounded-xl mix-blend-multiply" src={process.env.PUBLIC_URL + '/img/merch/' + product.imgName} /> */}
                             <img
                                 alt={product.name}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-contain rounded-xl"
                                 src={process.env.PUBLIC_URL + '/img/merch/' + displayImage}
                             />

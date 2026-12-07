@@ -106,7 +106,7 @@ const Schedule = () => {
         // <section id="schedule" className="py-20 bg-wk-white" style={{ backgroundImage: `url(${process.env.PUBLIC_URL + '/img/background.jpeg'})` }}>
         <section
             id="schedule"
-            className="py-20 from-white via-white to-[#fdfff7] bg-gradient-to-b"
+            className="py-20 px-4 sm:px-6 from-white via-white to-[#fdfff7] bg-gradient-to-b"
         >
 
             <div className="max-w-3xl mx-auto">
@@ -130,7 +130,7 @@ const Schedule = () => {
                 </motion.div>
 
                 {/* Main Timeline Wrapper */}
-                <div className="relative pl-6 sm:pl-8 border-l-2 border-blue-200 space-y-12">
+                <div className="relative pl-6 sm:pl-8 border-l-2 border-wk-pink/35 space-y-12">
                     {scheduleData.map((section, index) => (
                         <motion.div
                             key={index}
@@ -141,17 +141,17 @@ const Schedule = () => {
                             className="relative group">
 
                             {/* Timeline Dot (Penanda Utama Hari) */}
-                            <div className={`absolute -left-[31px] sm:-left-[39px] top-1.5 w-5 h-5 rounded-full border-4 border-white shadow-md transition-transform duration-200 group-hover:scale-125 ${section.isHighlight ? 'bg-wk-lightOrange' : 'bg-wk-orange'
+                            <div className={`absolute -left-[31px] sm:-left-[39px] top-1.5 w-5 h-5 rounded-full border-4 border-white shadow-md transition-transform duration-200 group-hover:scale-125 ${section.isHighlight ? 'bg-wk-magenta' : 'bg-wk-pink'
                                 }`} />
 
                             {/* Day & Theme Header */}
                             <div className="mb-4">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-xs font-bold uppercase tracking-widest text-wk-darkRed bg-red-50 px-2.5 py-1 rounded-md border border-red-200">
+                                    <span className="text-xs font-bold uppercase tracking-widest text-wk-magenta bg-wk-pink/10 px-2.5 py-1 rounded-md border border-wk-pink/30">
                                         {section.day}
                                     </span>
                                     {section.isHighlight && (
-                                        <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-wk-gold/30 text-amber-700 border border-wk-gold font-semibold">
+                                        <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-wk-lime/50 text-wk-plum border border-wk-limeHover font-semibold">
                                             <Sparkles className="w-3 h-3" /> Special Event
                                         </span>
                                     )}

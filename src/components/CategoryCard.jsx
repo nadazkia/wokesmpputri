@@ -61,7 +61,7 @@ const CategoryCard = ({ category, isActive = true }) => {
           </div>
 
           {/* Title & Description */}
-          <h3 className="text-2xl font-bold text-wk-darkRed mb-2 pr-12 line-clamp-2">
+          <h3 className="text-2xl font-bold text-wk-plum mb-2 pr-12 line-clamp-2">
             {category.name}
           </h3>
           {/* Maskot */}
@@ -76,6 +76,8 @@ const CategoryCard = ({ category, isActive = true }) => {
                 <img
                   src={category.mascot}
                   alt={`Maskot ${category.name}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain filter drop-shadow-[0_12px_18px_rgba(93,19,19,0.35)]"
                   onError={(e) => {
                     // Fallback jika aset spesifik belum tersedia

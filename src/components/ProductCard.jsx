@@ -22,7 +22,7 @@ const ProductCard = ({ product, index, onSelect }) => {
             onClick={() => onSelect(product)}
         >
             <div className="relative h-64 bg-gradient-to-br from-wk-lightOrange to-wk-orange/30 flex items-center justify-center p-6 overflow-hidden">
-                <img alt={product.name} className="w-full h-full rounded-lg mix-blend-multiply" src={process.env.PUBLIC_URL + '/img/merch/' + product.imgName} />
+                <img alt={product.name} loading="lazy" decoding="async" className="w-full h-full rounded-lg mix-blend-multiply" src={process.env.PUBLIC_URL + '/img/merch/' + product.imgName} />
                 <div className="absolute top-4 right-4">
                     <Button
                         size="icon"
