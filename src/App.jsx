@@ -105,7 +105,7 @@ function App() {
     <CartProvider>
       <Helmet>
         <title>
-          {SITE_CONFIG.festivalName}  - {SITE_CONFIG.tagline}  | {SITE_CONFIG.dates}
+          {SITE_CONFIG.festivalName} SMPIT DQM Putri {SITE_CONFIG.edition} | Lomba SD & SMP
         </title>
         <meta
           name="description"
