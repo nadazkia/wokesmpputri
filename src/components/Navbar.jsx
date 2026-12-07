@@ -1,23 +1,23 @@
-// import React, { useState, useEffect } from 'react';
-import { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+// import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ShoppingCart } from 'lucide-react';
 import { Button } from './ui/button';
-// import { useCart } from '../context/CartContext';
+import { useCart } from '../context/CartContext';
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    // const {
-    //     // toggleCart,
-    //     cartItems
-    // } = useCart();
-    // useEffect(() => {
-    //     const handleScroll = () => {
-    //         setScrolled(window.scrollY > 50);
-    //     };
-    //     window.addEventListener('scroll', handleScroll);
-    //     return () => window.removeEventListener('scroll', handleScroll);
-    // }, []);
+    const {
+        toggleCart,
+        cartItems
+    } = useCart();
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 50);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
     const navLinks = [{
         name: 'Beranda',
         href: '#hero'
@@ -50,7 +50,7 @@ const Navbar = () => {
         name: 'FAQ',
         href: '#faq'
     }];
-    // const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
     return <motion.nav initial={{
         y: -100
     }} animate={{
@@ -82,12 +82,12 @@ const Navbar = () => {
                     {navLinks.map(link => <a key={link.name} href={link.href} className="text-gray-700 hover:text-wk-red transition-colors duration-200 font-medium">
                         {link.name}
                     </a>)}
-                    {/* <Button onClick={toggleCart} variant="outline" className="relative border-wk-orange/20 hover:bg-wk-lightOrange/10 hover:text-wk-red">
+                    <Button onClick={toggleCart} variant="outline" className="relative border-wk-orange/20 hover:bg-wk-lightOrange/10 hover:text-wk-red">
                         <ShoppingCart className="w-5 h-5" />
                         {totalItems > 0 && <span className="absolute -top-2 -right-2 bg-wk-red text-wk-white text-xs rounded-full w-5 h-5 flex items-center justify-center border border-white">
                             {totalItems}
                         </span>}
-                    </Button> */}
+                    </Button>
                 </div>
                 <div className="md:hidden flex items-center space-x-2">
                     {/* <Button onClick={toggleCart} variant="outline" size="icon" className="relative border-wk-orange/20">
