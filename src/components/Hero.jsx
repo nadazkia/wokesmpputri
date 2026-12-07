@@ -10,15 +10,15 @@ import useParallax from '../hooks/useParallax';
 // Ubah tanggal ini sesuai tanggal resmi festival
 // ============================================================
 const FESTIVAL_START = new Date('2027-01-20T00:00:00+07:00');
-const FESTIVAL_END   = new Date('2027-01-24T23:59:59+07:00');
+const FESTIVAL_END = new Date('2027-01-24T23:59:59+07:00');
 
 function useCountdown(targetDate) {
   const calculateTimeLeft = () => {
     const diff = targetDate - Date.now();
     if (diff <= 0) return null;
     return {
-      days:    Math.floor(diff / (1000 * 60 * 60 * 24)),
-      hours:   Math.floor((diff / (1000 * 60 * 60)) % 24),
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
       minutes: Math.floor((diff / (1000 * 60)) % 60),
       seconds: Math.floor((diff / 1000) % 60),
     };
@@ -40,11 +40,11 @@ const CountdownBox = ({ value, label }) => (
     <motion.div
       key={value} // re-animate setiap angka berubah
       initial={{ rotateX: -90, opacity: 0 }}
-      animate={{ rotateX: 0,   opacity: 1 }}
+      animate={{ rotateX: 0, opacity: 1 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="w-16 h-16 md:w-20 md:h-20 bg-wk-darkRed/90 backdrop-blur-sm border border-wk-gold/40 rounded-xl flex items-center justify-center shadow-lg"
+      className="w-16 h-16 md:w-20 md:h-20 bg-wk-pink shadow-[0_8px_20px_rgba(223,115,149,0.35)] backdrop-blur-sm border border-white/25 rounded-xl flex items-center justify-center"
     >
-      <span className="text-2xl md:text-3xl font-black text-wk-gold tabular-nums leading-none">
+      <span className="text-3xl md:text-4xl font-black text-wk-timerYellow tabular-nums leading-none">
         {String(value).padStart(2, '0')}
       </span>
     </motion.div>
@@ -56,35 +56,32 @@ const CountdownBox = ({ value, label }) => (
 
 // Pemisah titik dua
 const Separator = () => (
-  <span className="text-wk-gold/70 text-2xl font-black self-start mt-3 md:mt-4 select-none">:</span>
+  <span className="text-wk-lime text-2xl font-black self-start mt-3 md:mt-4 select-none">:</span>
 );
 
 const Hero = () => {
   const timeLeft = useCountdown(FESTIVAL_START);
   const now = Date.now();
-  const isFestivalOngoing  = now >= FESTIVAL_START && now <= FESTIVAL_END;
+  const isFestivalOngoing = now >= FESTIVAL_START && now <= FESTIVAL_END;
   const isFestivalFinished = now > FESTIVAL_END;
-
-  // Konten hero bergerak sedikit lebih lambat ke atas saat di-scroll → efek parallax konten
-  const contentRef = useParallax(-0.15, 'y');
 
   const handleRegister = () => {
     document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleBuy = () => {
-    document.getElementById('tickets')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  // const handleBuy = () => {
+  //   document.getElementById('tickets')?.scrollIntoView({ behavior: 'smooth' });
+  // };
 
   return (
     <section
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover"
       style={{
-        backgroundImage: `linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url(${process.env.PUBLIC_URL + '/img/background.jpeg'})`,
+        backgroundImage: `opacity: 0.1; background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url(${process.env.PUBLIC_URL + '/img/background.jpeg'})`,
       }}
     >
-      <div ref={contentRef} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center will-change-transform">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center will-change-transform">
 
         {/* Badge tanggal */}
         <motion.div
@@ -93,9 +90,12 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
           className="flex items-center justify-center mb-6"
         >
-          <div className="bg-wk-white/10 backdrop-blur-sm border border-wk-white/20 rounded-full px-6 py-2 flex items-center space-x-2">
-            <Sparkles className="w-5 h-5 text-wk-gold" />
-            <span className="text-[#622d53] font-medium">{SITE_CONFIG.dates} • SMPIT Darul Qur-an Mulia</span>
+
+          {/* <!-- Unit Identity Pill --> */}
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-wk-pink/30 shadow-xs mb-5">
+            <span class="w-2 h-2 rounded-full bg-wk-pink"></span>
+            <span class="text-xs sm:text-sm font-semibold text-wk-plum">Portal Resmi • SMPIT Darul Qur-an Mulia Putri</span>
+            {/* <span className="text-[#622d53] font-medium">{SITE_CONFIG.dates} • SMPIT Darul Qur-an Mulia</span> */}
           </div>
         </motion.div>
 
@@ -104,7 +104,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold from-wk-textgelap to-wk-red bg-gradient-to-r bg-clip-text text-transparent mb-6 drop-shadow-lg"
+          className="text-5xl md:text-7xl lg:text-8xl font-bold from-wk-textgelap to-wk-red bg-gradient-to-r leading-[1.1] bg-clip-text text-transparent mb-6 drop-shadow-lg tracking-tight"
         >
           {SITE_CONFIG.festivalName}
         </motion.h1>
@@ -116,7 +116,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mb-8"
         >
-          <p className="text-xl md:text-3xl text-wk-lightOrange font-semibold italic tracking-wide">
+          <p className="font-sans italic font-semibold text-xl sm:text-2xl lg:text-3xl text-wk-magenta mb-6">
             {SITE_CONFIG.tagline}
           </p>
         </motion.div>
@@ -126,9 +126,9 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-xl text-wk-textgelap/90 mb-10 max-w-3xl mx-auto"
+          className="max-w-2xl mx-auto text-sm sm:text-lg text-wk-charcoal leading-relaxed mb-8 bg-white/60 backdrop-blur-[2px] rounded-2xl p-4 sm:p-5 border border-white/80 shadow-xs"
         >
-          Event akbar 4 hari ({SITE_CONFIG.dates})! Kompetisi tingkat SD dan SMP dilaksanakan khusus pada tanggal 21-22 Januari. Wonderkind Festival (WOKEFEST) Hadir dengan 10 lomba internal, 10 lomba eksternal, dan panggung inspirasi untuk umum.
+          Event akbar 4 hari (<strong class="text-wk-plum">{SITE_CONFIG.dates}</strong>)! Kompetisi eksternal tingkat <strong class="text-wk-plum">SD/MI</strong> dan <strong class="text-wk-plum">SMP/MTs Putri</strong> dilaksanakan di Pesantren Terpadu Darul Qur-an Mulia Putri, Gunung Sindur, Bogor.
         </motion.p>
 
         {/* ============================================================
@@ -164,16 +164,16 @@ const Hero = () => {
           ) : timeLeft ? (
             /* Countdown aktif */
             <div className="flex flex-col items-center gap-3">
-              <div className="flex items-center gap-1.5 text-wk-darkRed/70 mb-1">
+              <div className="flex items-center gap-1.5 text-wk-magenta mb-1">
                 <Clock className="w-4 h-4" />
                 <span className="text-xs font-semibold uppercase tracking-widest">
                   Festival dimulai dalam
                 </span>
               </div>
               <div className="flex items-end gap-2 md:gap-3">
-                <CountdownBox value={timeLeft.days}    label="Hari" />
+                <CountdownBox value={timeLeft.days} label="Hari" />
                 <Separator />
-                <CountdownBox value={timeLeft.hours}   label="Jam" />
+                <CountdownBox value={timeLeft.hours} label="Jam" />
                 <Separator />
                 <CountdownBox value={timeLeft.minutes} label="Menit" />
                 <Separator />
@@ -188,23 +188,23 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.9 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="flex flex-col sm:flex-row justify-center items-center gap-3.5 max-w-md sm:max-w-xl mx-auto"
         >
           <Button
             size="lg"
             onClick={handleRegister}
-            className="bg-wk-gold hover:bg-wk-textgelap text-wk-darkRed hover:text-wk-white text-lg px-8 py-6 rounded-full font-bold shadow-2xl hover:shadow-3xl transition-all duration-300 group"
+            className="w-full sm:w-auto flex-1 inline-flex justify-center items-center gap-2.5 bg-wk-lime hover:bg-wk-limeHover text-wk-magenta font-bold text-base sm:text-lg px-8 py-6 rounded-full shadow-[0_8px_22px_rgba(221,241,74,0.5)] hover:shadow-[0_10px_28px_rgba(221,241,74,0.65)] transition-all"
           >
             Daftar Lomba
             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Button>
           <Button
             size="lg"
-            onClick={handleBuy}
+            onClick={() => window.open('https://drive.google.com/drive/folders/16xIy7iSK98l6ZCyPVlHjn08_Ial-mbWJ?usp=sharing', '_blank')}
             variant="outline"
-            className="bg-transparent border-2 border-wk-red text-wk-red hover:bg-wk-white hover:text-wk-textgelap hover:border-wk-textgelap text-lg px-8 py-6 rounded-full font-semibold transition-all duration-300"
+            className="w-full sm:w-auto flex-1 inline-flex justify-center items-center gap-2 bg-white/85 hover:bg-wk-pink/10 border-2 border-wk-pink text-wk-magenta font-semibold text-base sm:text-lg px-8 py-6 rounded-full shadow-xs transition-all cursor-pointer"
           >
-            Beli Tiket Umum
+            Lihat Semua Juknis
           </Button>
         </motion.div>
 
@@ -222,15 +222,15 @@ const Hero = () => {
             </div>
             <div className="text-center">
               <p className="text-4xl font-bold text-[#de5680]">60+</p>
-              <p className="text-wk-lightOrange">Sekolah Terdaftar</p>
+              <p className="text-wk-magenta">Sekolah Terdaftar</p>
             </div>
             <div className="text-center">
               <p className="text-4xl font-bold text-[#de5680]">4 Hari</p>
-              <p className="text-wk-lightOrange">Full Event</p>
+              <p className="text-wk-magenta">Full Event</p>
             </div>
             <div className="text-center">
               <p className="text-4xl font-bold text-[#de5680]">Open</p>
-              <p className="text-wk-lightOrange">Tiket Umum</p>
+              <p className="text-wk-magenta">Tiket Umum</p>
             </div>
           </div>
         </motion.div>

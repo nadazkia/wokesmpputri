@@ -9,17 +9,15 @@ const CompetitionDetails = () => {
             title: 'Lokasi & Waktu',
             items: [
                 `Lokasi: ${SITE_CONFIG.schoolName}`,
-                `Timeline Utama: ${SITE_CONFIG.dates}`,
+                `Technical Meeting: ${SITE_CONFIG.technicalMeetingDate}`,
                 `Lomba SD dan SMP: ${SITE_CONFIG.dates}`,
-                `Pra-Event: ${SITE_CONFIG.praEventDates}`,
-                `Technical Meeting: ${SITE_CONFIG.technicalMeetingDate}`
             ]
         },
         {
             icon: FileText,
             title: 'Syarat Peserta',
             items: [
-                'Siswa/i Tingkat SD/MI dan SMP/MTs',
+                'Siswa/i Aktif Tingkat SD/MI atau SMP/MTs',
                 'Membawa Surat Ket. Sekolah',
                 'Mengisi formulir pendaftaran',
                 'Membayar biaya registrasi lomba'
@@ -55,10 +53,10 @@ const CompetitionDetails = () => {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold text-wk-red mb-4">
+                    <h2 className="text-4xl md:text-5xl font-bold text-wk-plum mb-4">
                         Detail & Informasi Tiket
                     </h2>
-                    <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                    <p className="text-lg text-wk-muted max-w-3xl mx-auto">
                         Informasi lengkap mengenai pelaksanaan Wonder Competition (Khusus SD/MI dan SMP/MTs) dan rangkaian event lainnya.
                     </p>
                 </motion.div>
@@ -75,9 +73,9 @@ const CompetitionDetails = () => {
                         >
                             <div className="flex items-center mb-6">
                                 <div className="w-12 h-12 bg-gradient-to-br from-wk-gold to-wk-orange rounded-xl flex items-center justify-center mr-4">
-                                    <detail.icon className="w-6 h-6 text-wk-darkRed" />
+                                    <detail.icon className="w-6 h-6 text-wk-white" />
                                 </div>
-                                <h3 className="text-2xl font-bold text-wk-darkRed">{detail.title}</h3>
+                                <h3 className="text-2xl font-bold text-wk-plum">{detail.title}</h3>
                             </div>
                             <ul className="space-y-3">
                                 {detail.items.map((item, idx) => (

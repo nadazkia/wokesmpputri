@@ -8,24 +8,20 @@ const FAQ = () => {
 
     const faqs = [
         {
-            question: 'Kapan timeline acara Wonderkind Festival 2027?',
-            answer: 'Festival utama dilaksanakan 3 hari pada 20-23 januari 2027. Namun, Wonder Competition (Lomba SD dan SMP) dilaksanakan pada hari rabu, kamis, jumat , 20-23 januari 2027.'
+            question: 'Apakah orangtua atau guru pendamping laki-laki diperbolehkan masuk ke area lomba putri?',
+            answer: 'Pendamping laki-laki diperbolehkan masuk ke area perlombaan. Namun, demi menjaga aturan kawasan sekolah Putri, area pendamping laki-laki dibatasi hanya di area lomba, masjid, area parkir. Pendamping laki-laki tidak diperbolehkan masuk ke area asrama putri.'
         },
         {
-            question: 'Siapa saja yang boleh mengikuti lomba?',
-            answer: 'Lomba Eksternal (Pantomim, LCCU, Mewarnai, Tari tradisional, Mendongeng, Basket, Pramuka, Paskibra) dikhususkan untuk siswa Sekolah Dasar (SD) hingga Sekolah Menengah Pertama (SMP) dan dilaksanakan pada 20-23 Januari 2027.'
+            question: 'Bagaimana ketentuan konsumsi dan fasilitas Ibadah selama acara berlangsung?',
+            answer: 'Peserta yang terdaftar akan mendapatkan paket konsumsi sesuai ketentuan cabang lomba. Selain itu, tersedia area bazar kuliner halal di sekitar lokasi acara bagi orang tua dan pendamping, serta fasilitas masjid terpisah untuk putra dan putri.'
         },
         {
             question: 'Apakah masyarakat umum bisa menonton acara?',
             answer: 'Ya! Kami membuka penjualan tiket untuk masyarakat umum yang ingin menyaksikan Wonder Talk (21-22 Januari 2027), dan Wonder Concert (23 Januari 2027)'
         },
         {
-            question: 'Apa itu Wonderwarmth?',
-            answer: 'Wonderwarmth adalah pra-event dengan konsep berbagi kepada masyarakat. Ini adalah wujud inisiatif dan empati kemanusiaan. Kegiatan Wonderwarmth telah dilakukan pada bulan Oktober dan Desember dengan berbagi kebahagiaan dengan beberapa Panti Asuhan.'
-        },
-        {
-            question: 'Dimana lokasi Wonderkind Festival?',
-            answer: 'Seluruh rangkaian acara dilaksanakan di SMPIT Darul Qur-an Mulia, Gunung Sindur, Bogor.'
+            question: 'Apa saja ketentuan umum bagi peserta eksternal (SD/MI & SMP/MTs)?',
+            answer: 'Peserta merupakan siswa/siswi aktif SD/MI atau SMP/MTs yang dibuktikan dengan kartu pelajar/surat keterangan sekolah, mengenakan busana yang sopan selama berada di lingkungan pesantren, serta hadir melakukan daftar ulang minimal 30 menit sebelum lomba dimulai.'
         },
         {
             question: 'Bagaimana cara mendaftar lomba untuk sekolah?',
@@ -34,8 +30,8 @@ const FAQ = () => {
     ];
 
     return (
-        <section id="faq" className="py-20 bg-wk-white">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="faq" className="py-20 bg-wk-sky relative z-10 sm:py-24 border-t border-wk-pink/15">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -43,13 +39,38 @@ const FAQ = () => {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold text-wk-darkRed mb-4">
-                        Pertanyaan Umum
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-wk-pink/15 text-wk-magenta text-xs font-bold uppercase tracking-wider mb-3">
+                        Panduan Wali & Sekolah
+                    </span>
+                    <h2 className="text-4xl md:text-5xl font-bold text-wk-plum mb-4">
+                        Panduan Orang Tua & Guru Pendamping
                     </h2>
                     <p className="text-lg text-gray-600">
-                        Seputar Pelaksanaan {SITE_CONFIG.dates}
+                        Informasi penting mengenai tata tertib area pesantren putri, parkir, konsumsi, serta pertanyaan yang sering diajukan.
                     </p>
                 </motion.div>
+                {/* <!-- 3 Quick Guideline Cards for Companions --> */}
+                <div class="grid md:grid-cols-2 gap-5 mb-10">
+                    <div class="p-6 rounded-3xl bg-white/95 border border-wk-pink/20 shadow-xs">
+                        <div class="w-11 h-11 rounded-2xl bg-wk-lime/65 text-wk-plum flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-square-parking"></i>
+                        </div>
+                        <h3 class="font-bold text-base text-wk-plum mb-1.5">Parkir & Titik Drop-Off</h3>
+                        <p class="text-xs sm:text-sm text-wk-muted leading-relaxed">
+                            Tersedia terbatas parkir mobil yang akan di pandu  oleh petugas keamanan menuju titik drop-off.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-3xl bg-white/95 border border-wk-pink/20 shadow-xs">
+                        <div class="w-11 h-11 rounded-2xl bg-wk-pink/15 text-wk-pink flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="font-bold text-base text-wk-plum mb-1.5">Konsumsi & Masjid</h3>
+                        <p class="text-xs sm:text-sm text-wk-muted leading-relaxed">
+                            Tersedia area bazar kuliner halal dan masjid untuk peserta dan pendamping.
+                        </p>
+                    </div>
+                </div>
+
 
                 <div className="space-y-4">
                     {faqs.map((faq, index) => (
@@ -65,7 +86,7 @@ const FAQ = () => {
                                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                                 className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-wk-lightOrange/10 transition-colors"
                             >
-                                <span className="font-semibold text-wk-darkRed pr-4">{faq.question}</span>
+                                <span className="font-semibold text-wk-plum pr-4">{faq.question}</span>
                                 <ChevronDown
                                     className={`w-5 h-5 text-wk-orange flex-shrink-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''
                                         }`}

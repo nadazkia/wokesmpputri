@@ -13,7 +13,7 @@ const Categories = () => {
 
   // ── Swipe / drag state
   const dragStartX = useRef(null);
-  const isDragging  = useRef(false);
+  const isDragging = useRef(false);
 
   // ── Daftar Resmi Kompetisi Wonderkind Festival
   const rawCategories = [
@@ -27,7 +27,7 @@ const Categories = () => {
       fee: 'Rp55.000 / peserta',
       color: 'from-wk-red to-pink-500',
       mascot: '/img/maskot/mewarnai.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1p6Yjj3PJVxvqaGOv9g9d1iV52cf4gI10',
+      bookUrl: 'https://drive.google.com/file/d/1p6Yjj3PJVxvqaGOv9g9d1iV52cf4gI10',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Mewarnai* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -40,7 +40,7 @@ const Categories = () => {
       fee: 'Rp75.000 / peserta',
       color: 'from-amber-500 to-yellow-500',
       mascot: '/img/maskot/mhq.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1MNKmi9QNF5k1ZGYfc4mKsW5Tj0Co9Ilm',
+      bookUrl: 'https://drive.google.com/file/d/1MNKmi9QNF5k1ZGYfc4mKsW5Tj0Co9Ilm',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba MHQ* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -53,7 +53,7 @@ const Categories = () => {
       fee: 'Rp75.000 / peserta',
       color: 'from-fuchsia-500 to-indigo-500',
       mascot: '/img/maskot/dongeng.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1vLv_khEquEWS-FYHPf3-GgpYl0yjVn-o',
+      bookUrl: 'https://drive.google.com/file/d/1vLv_khEquEWS-FYHPf3-GgpYl0yjVn-o/',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Dongeng* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -66,7 +66,7 @@ const Categories = () => {
       fee: 'Rp150.000 / tim',
       color: 'from-rose-500 to-purple-600',
       mascot: '/img/maskot/lccu.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1cFJ0G9MOUFvpoepUTO2Iv23Pos8dCAYw',
+      bookUrl: 'https://drive.google.com/file/d/1cFJ0G9MOUFvpoepUTO2Iv23Pos8dCAYw',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba LCCU* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -79,7 +79,7 @@ const Categories = () => {
       fee: 'Rp100.000 / tim',
       color: 'from-wk-darkRed to-purple-900',
       mascot: '/img/maskot/pantonim.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1xTaC0mQ08FbKP3wk6tZjPfUA1xKbLTUs',
+      bookUrl: 'https://drive.google.com/file/d/1xTaC0mQ08FbKP3wk6tZjPfUA1xKbLTUs',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Pantonim* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -92,7 +92,7 @@ const Categories = () => {
       fee: 'Rp150.000 / tim',
       color: 'from-wk-gold to-wk-orange',
       mascot: '/img/maskot/tari-tradisional.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1Z9gv8DjgW5TQgkCjDPsRnNKI0OVYXWre',
+      bookUrl: 'https://drive.google.com/file/d/1Z9gv8DjgW5TQgkCjDPsRnNKI0OVYXWre',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Tari Tradisional SD* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -102,10 +102,10 @@ const Categories = () => {
       description: 'Kompetisi bola basket untuk siswa SMP, mengasah keterampilan dribbling, passing, shooting, dan strategi tim dalam permainan yang kompetitif.',
       participants: 'Tim SMP',
       level: 'SMP',
-      fee: 'Rp280.000 / tim',
+      fee: 'Rp350.000 / tim',
       color: 'from-wk-gold to-wk-orange',
       mascot: '/img/maskot/basket.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=16Vc8WqFmj2tSOaPAHnrpl3r8cElp2_X-',
+      bookUrl: 'https://drive.google.com/file/d/16Vc8WqFmj2tSOaPAHnrpl3r8cElp2_X-',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Basket* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -118,7 +118,7 @@ const Categories = () => {
       fee: 'Rp370.000 / tim',
       color: 'from-wk-gold to-wk-orange',
       mascot: '/img/maskot/paskibra.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1dIqUWmnSHjBtk15ZrFv38F9tbGAi6fBG',
+      bookUrl: 'https://drive.google.com/file/d/1dIqUWmnSHjBtk15ZrFv38F9tbGAi6fBG',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Paskibra* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -131,7 +131,7 @@ const Categories = () => {
       fee: 'Rp200.000 / tim',
       color: 'from-wk-gold to-wk-orange',
       mascot: '/img/maskot/tari-tradisional.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1hga9gchR2XjdmnK9AddIDTRZrC7FaJfc',
+      bookUrl: 'https://drive.google.com/file/d/1hga9gchR2XjdmnK9AddIDTRZrC7FaJfc',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Tari Tradisional SMP/MTs* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     },
     {
@@ -144,7 +144,7 @@ const Categories = () => {
       fee: 'Rp280.000 / tim',
       color: 'from-wk-gold to-wk-orange',
       mascot: '/img/maskot/pramuka.png',
-      bookUrl: 'https://drive.google.com/uc?export=download&id=1Ms6GJhqDsNrbDFZojYZGSXJKUf729l2c',
+      bookUrl: 'https://drive.google.com/file/d/1Ms6GJhqDsNrbDFZojYZGSXJKUf729l2c',
       formUrl: `https://wa.me/${SITE_CONFIG.cplomba1}?text=${encodeURIComponent(`Halo kak Nova, saya ingin mendaftar *lomba Pramuka* di ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}. Mohon informasi lebih lanjut. Terima kasih!`)}`
     }
   ];
@@ -219,16 +219,16 @@ const Categories = () => {
           className="text-center mb-12"
         >
           <div className="inline-flex items-center gap-2 bg-wk-gold/20 text-wk-darkRed px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
-            <Trophy className="w-4 h-4 text-wk-red" /> Wonder Competition 2026/2027
+            <Trophy className="w-4 h-4 text-wk-red" /> Wonder Competition
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-extrabold text-wk-darkRed mb-4 tracking-tight">
-            Pusat Kompetisi Pelajar
+          <h2 className="text-4xl md:text-5xl font-extrabold text-wk-plum mb-4 tracking-tight">
+            Cabang Lomba
           </h2>
 
-          <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Pilih jenjang sekolah Anda dan jelajahi cabang lomba eksternal tingkat SD/MI dan SMP/MTs.
-            Geser kartu ke samping untuk melihat detail kompetisi beserta buku panduan resmi.
+          <p className="text-base md:text-lg text-wk-muted max-w-3xl mx-auto leading-relaxed">
+            Filter cabang lomba berdasarkan tingkat SD/MI dan SMP/MTs.
+            Geser kartu ke samping untuk melihat rincian biaya, kuota peserta, juknis, dan pendaftaran lomba.
           </p>
 
           {/* Segmented Control Filter */}
@@ -306,17 +306,17 @@ const Categories = () => {
               else if (offset > 1 && idx === total - 1 && activeIndex === 0) visualOffset = -1;
 
               const isActive = visualOffset === 0;
-              const isLeft   = visualOffset === -1;
-              const isRight  = visualOffset === 1;
+              const isLeft = visualOffset === -1;
+              const isRight = visualOffset === 1;
 
               // Kartu jauh: tetap di-render tapi tidak terlihat (opacity 0, pointer-events none)
               const isVisible = isActive || isLeft || isRight;
 
               const translateX = isActive ? '0%' : isLeft ? '-55%' : isRight ? '55%' : (visualOffset < 0 ? '-110%' : '110%');
-              const scale      = isActive ? 1 : isVisible ? 0.86 : 0.75;
-              const opacity    = isActive ? 1 : isLeft || isRight ? 0.65 : 0;
-              const rotateY    = isLeft ? 16 : isRight ? -16 : 0;
-              const zIdx       = isActive ? 30 : isVisible ? 20 : 10;
+              const scale = isActive ? 1 : isVisible ? 0.86 : 0.75;
+              const opacity = isActive ? 1 : isLeft || isRight ? 0.65 : 0;
+              const rotateY = isLeft ? 16 : isRight ? -16 : 0;
+              const zIdx = isActive ? 30 : isVisible ? 20 : 10;
 
               return (
                 <div

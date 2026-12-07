@@ -67,28 +67,34 @@ const Navbar = () => {
                         {/* <span className="bg-gradient-to-br from-wk-red to-wk-darkRed text-wk-white font-bold text-xl">W</span> */}
                         <img alt="WOKE" className="object-cover rounded-lg mix-blend-multiply" src={process.env.PUBLIC_URL + '/img/WOKE.png'} />
                     </div>
-                    <span className="text-xl font-bold bg-gradient-to-r from-wk-lightOrange to-wk-red bg-clip-text text-transparent">Wonderkind Festival</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-base sm:text-lg bg-gradient-to-r from-[#8E5B6D] via-[#B8637D] to-[#DF7395] bg-clip-text text-transparent">Wonderkind Festival</span>
+                            <span class="px-2 py-0.5 text-[11px] bg-wk-lime font-semibold text-wk-plum rounded-full">2027</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-semibold text-wk-muted">SMPIT Darul Qur'an Mulia Putri</p>
+                    </div>
                 </motion.div>
 
+                {/* BUTTON KERANJANG BELANJA */}
                 <div className="hidden md:flex items-center space-x-8">
                     {navLinks.map(link => <a key={link.name} href={link.href} className="text-gray-700 hover:text-wk-red transition-colors duration-200 font-medium">
                         {link.name}
                     </a>)}
-                    <Button onClick={toggleCart} variant="outline" className="relative border-wk-orange/20 hover:bg-wk-lightOrange/10 hover:text-wk-red">
+                    {/* <Button onClick={toggleCart} variant="outline" className="relative border-wk-orange/20 hover:bg-wk-lightOrange/10 hover:text-wk-red">
                         <ShoppingCart className="w-5 h-5" />
                         {totalItems > 0 && <span className="absolute -top-2 -right-2 bg-wk-red text-wk-white text-xs rounded-full w-5 h-5 flex items-center justify-center border border-white">
                             {totalItems}
                         </span>}
-                    </Button>
+                    </Button> */}
                 </div>
-
                 <div className="md:hidden flex items-center space-x-2">
-                    <Button onClick={toggleCart} variant="outline" size="icon" className="relative border-wk-orange/20">
+                    {/* <Button onClick={toggleCart} variant="outline" size="icon" className="relative border-wk-orange/20">
                         <ShoppingCart className="w-5 h-5" />
                         {totalItems > 0 && <span className="absolute -top-2 -right-2 bg-wk-red text-wk-white text-xs rounded-full w-5 h-5 flex items-center justify-center border border-white">
                             {totalItems}
                         </span>}
-                    </Button>
+                    </Button> */}
                     <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="hover:text-wk-red">
                         {isOpen ? <X /> : <Menu />}
                     </Button>

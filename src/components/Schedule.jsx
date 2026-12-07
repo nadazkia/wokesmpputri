@@ -26,7 +26,7 @@ const Schedule = () => {
         },
         {
             day: 'Hari 1 - 20 Januari 2027',
-            theme: 'Opening & Internal Competitions',
+            theme: 'Opening Wonderkind Festival',
             isHighlight: false,
             events: [
                 {
@@ -37,16 +37,10 @@ const Schedule = () => {
                 },
                 {
                     time: '12.00 - 17.00',
-                    activity: 'Eksternal Competitions',
+                    activity: 'Competitions',
                     location: 'All Venues',
                     description: 'Kompetisi tingkat SD dan SMP se-eksternal yang mempertemukan peserta dari berbagai sekolah untuk memperebutkan gelar juara.'
-                },
-                {
-                    time: '20.00 - 22.00',
-                    activity: 'Internal Competitions',
-                    location: 'All Venues',
-                    description: 'Ajang unjuk bakat dan kompetisi seru antar internal peserta untuk memperebutkan tiket ke babak selanjutnya.'
-                },
+                }
             ]
         },
         {
@@ -56,13 +50,13 @@ const Schedule = () => {
             events: [
                 {
                     time: '07.00 - 09.00',
-                    activity: 'Wonder Talk',
+                    activity: 'Wondertalk 1',
                     location: 'Main Stage',
-                    description: 'Sesi inspiratif dan bincang-bincang interaktif bersama narasumber/pembicara hebat yang terbuka untuk umum.'
+                    description: 'Sesi inspiratif dan diskusi interaktif bersama gueststar.'
                 },
                 {
                     time: '12.00 - 14.00',
-                    activity: 'External & Internal Competitions',
+                    activity: 'Competitions',
                     location: 'Main Stage',
                     description: 'Lomba tingkat SD dan SMP dan lomba internal yang mempertemukan peserta dari berbagai sekolah untuk memperebutkan gelar juara.'
                 },
@@ -75,15 +69,15 @@ const Schedule = () => {
             events: [
                 {
                     time: '07.00 - 15.00',
-                    activity: 'External Competitions',
+                    activity: 'Competitions',
                     location: 'All Venues',
                     description: 'Kompetisi tingkat SD dan SMP yang mempertemukan talenta-talenta muda berbakat.'
                 },
                 {
                     time: '07.00 - 09.00',
-                    activity: 'Wonder Talk (Tiket Umum)',
+                    activity: 'Wondertalk 2',
                     location: 'All Venues',
-                    description: 'Sesi inspiratif dan bincang-bincang interaktif bersama narasumber hebat yang terbuka untuk umum.'
+                    description: 'Sesi inspiratif dan diskusi interaktif bersama gueststar.'
                 },
                 {
                     time: '15.00 - 17.30',
@@ -125,7 +119,7 @@ const Schedule = () => {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold text-wk-darkRed mb-4">
+                    <h2 className="text-4xl md:text-5xl font-bold text-wk-plum mb-4">
                         Jadwal Rangkaian Acara
                     </h2>
                     <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -162,7 +156,7 @@ const Schedule = () => {
                                         </span>
                                     )}
                                 </div>
-                                <h3 className="text-2xl sm:text-2xl font-extrabold text-wk-darkRed mt-1">
+                                <h3 className="text-2xl sm:text-2xl font-extrabold text-wk-plum mt-1">
                                     {section.theme}
                                 </h3>
                             </div>

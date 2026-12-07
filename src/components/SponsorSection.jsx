@@ -53,10 +53,10 @@ const SectionTitle = ({ title, subtitle }) => (
         viewport={{ once: true }}
         className="text-center mb-14"
     >
-        <h2 className="text-4xl md:text-5xl font-bold text-wk-darkRed mb-4">
+        <h2 className="text-4xl md:text-5xl font-bold text-wk-plum mb-4">
             {title}
         </h2>
-        <p className="text-gray-600 max-w-3xl mx-auto">{subtitle}</p>
+        <p className="text-wk-muted max-w-3xl mx-auto">{subtitle}</p>
     </motion.div>
 );
 
@@ -144,25 +144,25 @@ const SponsorSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
-                    className="bg-gradient-to-r from-wk-darkRed to-wk-red rounded-3xl p-10 text-center text-wk-white shadow-2xl"
+                    className="bg-gradient-to-br from-wk-red to-wk-plum rounded-3xl p-10 text-center text-wk-white shadow-2xl"
                 >
-                    <h3 className="text-3xl font-bold mb-4">
-                        Tertarik Menjadi Sponsor Wonderkind Festival?
+                    <h3 className="text-3xl font-bold mb-6">
+                        Tertarik Menjadi Sponsor/Donatur Wonderkind Festival?
                     </h3>
-                    <p className="max-w-2xl mx-auto mb-8 text-wk-textgelap">
+                    <p className="max-w-2xl mx-auto mb-8 text-wk-lavender">
                         Dapatkan exposure brand ke ratusan peserta, orang tua, dan institusi
                         pendidikan melalui berbagai paket sponsorship.
                     </p>
                     <Button
                         asChild
-                        className="bg-wk-gold text-wk-darkRed hover:bg-wk-lightOrange hover:text-wk-white font-bold px-10 py-6 rounded-xl text-lg"
+                        className="bg-wk-lime hover:bg-wk-limeHover text-wk-magenta font-bold px-10 py-6 rounded-xl text-lg"
                     >
                         <a
                             href={`https://wa.me/${SITE_CONFIG.cpsponsor1}?text=${encodeURIComponent('Saya tertarik untuk menjadi sponsor Wonderkind Festival')}`}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Ajukan Sponsorship
+                            Kontak Sponsorship
                         </a>
                     </Button>
                 </motion.div>

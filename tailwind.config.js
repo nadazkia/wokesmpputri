@@ -15,6 +15,10 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', "sans-serif"],
+        display: ['"Poppins"', "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -24,12 +28,25 @@ module.exports = {
         // New Wonderkind Palette
         wk: {
           red: "#ff8f98",
-          darkRed: "#db6590",
-          gold: "#e1f76a",
+          darkRed: "#DF7395",
+          gold: "#DDF14A",
           orange: "#6ec858",
           lightOrange: "#962657",
           white: "#FFFEFE",
-          textgelap: "#622d53",
+          textgelap: "#5C3A49",
+
+          pink: "#DF7395",
+          pinkDark: "#D86A8C",
+          magenta: "#A84E6B",
+          plum: "#7C4B5E",
+          lime: "#DDF14A",
+          limeHover: "#D3E838",
+          timerYellow: "#F2EA55",
+          sky: "#E6F0F8",
+          cream: "#F6F5F0",
+          lavender: "#EFEAF4",
+          charcoal: "#4A4A4A",
+          muted: "#666666",
         },
         primary: {
           DEFAULT: "#A32929", // Default to Red

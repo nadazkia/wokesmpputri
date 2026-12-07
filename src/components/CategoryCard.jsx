@@ -114,7 +114,7 @@ const CategoryCard = ({ category, isActive = true }) => {
             <Button
               onClick={handleBook}
               variant="outline"
-              className="w-full border-wk-orange/40 text-wk-darkRed hover:bg-wk-orange/10 font-bold text-xs py-5 rounded-2xl group transition-all"
+              className="w-full bg-white/85 hover:bg-wk-pink/10 border-2 border-wk-pink text-wk-magenta font-semibold text-xs py-5 rounded-2xl group transition-all"
             >
               Juknis Lomba
               <Newspaper className="ml-1.5 w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -122,7 +122,7 @@ const CategoryCard = ({ category, isActive = true }) => {
 
             <Button
               onClick={handleRegister}
-              className="w-full bg-wk-red hover:bg-wk-darkRed text-white font-bold text-xs py-5 rounded-2xl shadow-md group transition-all"
+              className="w-full bg-wk-lime hover:bg-wk-limeHover text-wk-magenta font-bold text-xs py-5 rounded-2xl shadow-md group transition-all"
             >
               Daftar Lomba
               <ArrowRight className="ml-1.5 w-4 h-4 group-hover:translate-x-1 transition-transform" />
