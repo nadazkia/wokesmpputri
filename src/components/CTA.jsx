@@ -72,7 +72,7 @@ const CTA = () => {
                                 <Button
                                     size="lg"
                                     className="w-full flex items-center justify-center gap-2.5 bg-wk-lime hover:bg-wk-limeHover text-wk-magenta font-extrabold text-sm py-6 px-5 rounded-full shadow-sm transition-all"
-                                    onClick={() => window.open(`https://wa.me/${SITE_CONFIG.cphumas1}?text=${encodeURIComponent(`Assalamu'alaikum Panitia WOKEFEST ${SITE_CONFIG.edition} SMPIT DQM Putri, saya ingin bertanya mengenai pendaftaran lomba.`)}`, '_blank')}
+                                    onClick={() => window.open(`https://wa.me/${SITE_CONFIG.cphumas2}?text=${encodeURIComponent(`Assalamu'alaikum Panitia WOKEFEST ${SITE_CONFIG.edition} SMPIT DQM Putri, saya ingin bertanya mengenai pendaftaran lomba.`)}`, '_blank')}
                                 >
                                     Chat WhatsApp Panitia
                                 </Button>
