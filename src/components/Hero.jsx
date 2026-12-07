@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from './ui/button';
-import { ArrowRight, Sparkles, Clock } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import useParallax from '../hooks/useParallax';
 
 // ============================================================
 // TARGET: Tanggal mulai festival (WIB = UTC+7)

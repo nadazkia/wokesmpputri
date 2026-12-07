@@ -1,22 +1,23 @@
-import React, { useState, useEffect } from 'react';
+// import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, ShoppingCart } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from './ui/button';
-import { useCart } from '../context/CartContext';
+// import { useCart } from '../context/CartContext';
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const {
-        toggleCart,
-        cartItems
-    } = useCart();
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    // const {
+    //     // toggleCart,
+    //     cartItems
+    // } = useCart();
+    // useEffect(() => {
+    //     const handleScroll = () => {
+    //         setScrolled(window.scrollY > 50);
+    //     };
+    //     window.addEventListener('scroll', handleScroll);
+    //     return () => window.removeEventListener('scroll', handleScroll);
+    // }, []);
     const navLinks = [{
         name: 'Beranda',
         href: '#hero'
@@ -49,7 +50,7 @@ const Navbar = () => {
         name: 'FAQ',
         href: '#faq'
     }];
-    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    // const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
     return <motion.nav initial={{
         y: -100
     }} animate={{

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Users, Heart, Music, Ticket } from 'lucide-react';
+import { Trophy, Users, Heart, Music} from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 
@@ -20,7 +20,7 @@ const About = () => {
         },
         {
             icon: Heart,
-            title: 'Wonderwarmth ',
+            title: 'Wonderwarmth',
             bgcolor: 'from-wk-red to-wk-magenta',
             description: 'Rangkaian Wonderkind Festival yang berfokus pada kegiatan sosial berupa penggalangan pakaian, sembako, dan donasi sukarela untuk diberikan kepada panti asuhan terdekat yang membutuhkan.'
         },
