@@ -40,7 +40,7 @@ export const SITE_CONFIG = {
   socialMedia: {
     instagram: "https://instagram.com/wokefest.smpputri",
     tiktok: "https://www.tiktok.com/@wokefest.smputri",
-    maps: "https://maps.google.com/?q=SMPIT+Darul+Qur-an+Mulia+Gunung+Sindur",
+    maps: "https://maps.app.goo.gl/nzRQwg8kc21V8yxYA",
   },
 
   // Konfigurasi Pembayaran Manual (Tahap 1)

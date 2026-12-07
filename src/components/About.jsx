@@ -51,16 +51,16 @@ const About = () => {
                             {SITE_CONFIG.tagline}
                         </h2>
                         <p className="text-wk-charcoal text-sm sm:text-base leading-relaxed">
-                            <strong className="text-wk-plum">Wonderkind Festival (WOKEFEST) {SITE_CONFIG.edition}</strong> unit <strong className="text-wk-magenta">SMPIT Darul Qur'an Mulia Putri</strong> hadir sebagai ruang kompetisi positif dan syiar pendidikan bagi siswi jenjang SD/MI dan SMP/MTs.
+                            <strong className="text-wk-plum">Wonderkind Festival (WOKEFEST) {SITE_CONFIG.edition}</strong> unit <strong className="text-wk-magenta">SMPIT Darul Qur-an Mulia Putri</strong> hadir sebagai ruang kompetisi positif  bagi siswa jenjang SD/MI dan SMP/MTs.
                         </p>
                         <p className="text-wk-charcoal text-sm sm:text-base leading-relaxed">
-                            Filosofi <em>“{SITE_CONFIG.tagline}”</em> bermakna menyalakan cahaya lentera dalam jiwa setiap muslimah muda agar kelak tumbuh memberi manfaat, prestasi, dan keberkahan bagi semesta alam.
+                            Filosofi <em>“{SITE_CONFIG.tagline}”</em> bermakna menyalakan cahaya lentera dalam jiwa setiap generasi muda agar kelak tumbuh memberi manfaat, prestasi, dan keberkahan bagi semesta alam.
                         </p>
 
                         {/* Quote Box Sambutan */}
                         <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#FDF6F8] to-[#F7F9EC] border-l-4 border-wk-pink shadow-xs">
                             <p className="text-sm italic text-wk-charcoal mb-2.5 leading-relaxed">
-                                “Kami menyambut hangat kehadiran para delegasi sekolah, guru pendamping, dan orang tua wali di kampus Putri Darul Qur'an Mulia untuk merayakan semangat belajar, ukhuwah, dan prestasi.”
+                                “Kami menyambut hangat kehadiran para delegasi sekolah, guru pendamping, dan orang tua wali di SMPIT DQM Putri  untuk merayakan semangat belajar, ukhuwah, dan prestasi.”
                             </p>
                             <p className="text-xs font-bold text-wk-magenta">— Panitia Pelaksana WOKEFEST {SITE_CONFIG.edition} SMPIT DQM Putri</p>
                         </div>

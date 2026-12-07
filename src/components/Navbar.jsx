@@ -90,7 +90,7 @@ const Navbar = () => {
                                 </span>
                             </div>
                             <p className="text-[11px] sm:text-xs font-semibold text-wk-muted">
-                                SMPIT Darul Qur'an Mulia Putri
+                                SMPIT Darul Qur-an Mulia Putri
                             </p>
                         </div>
                     </motion.a>

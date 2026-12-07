@@ -15,7 +15,7 @@ const FloatingQuickActions = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const waHelpUrl = `https://wa.me/${SITE_CONFIG.cphumas1}?text=${encodeURIComponent(
+  const waHelpUrl = `https://wa.me/${SITE_CONFIG.cphumas2}?text=${encodeURIComponent(
     `Assalamu'alaikum Panitia ${SITE_CONFIG.festivalName} ${SITE_CONFIG.edition}, saya ingin bertanya informasi lomba.`
   )}`;
 

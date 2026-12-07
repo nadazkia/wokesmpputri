@@ -37,7 +37,7 @@ const CTA = () => {
                                 <div className="flex items-start gap-3">
                                     <MapPin className="w-5 h-5 text-wk-pink mt-0.5 flex-shrink-0" />
                                     <div>
-                                        <p className="font-bold text-wk-plum">Pesantren Terpadu Darul Qur-an Mulia Putri</p>
+                                        <p className="font-bold text-wk-plum">SMPIT Darul Qur-an Mulia Putri (SMPIT DQ2 Putri)</p>
                                         <p className="text-wk-muted">Jl. Puspiptek – Pembangunan, Pabuaran, Kec. Gunung Sindur, Kabupaten Bogor, Jawa Barat 16340</p>
                                     </div>
                                 </div>
@@ -63,7 +63,7 @@ const CTA = () => {
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-lg text-wk-plum">WhatsApp Panitia</h3>
-                                        <p className="text-xs text-wk-magenta font-semibold">Fast Response • Humas SMPIT DQM Putri</p>
+                                        <p className="text-xs text-wk-magenta font-semibold">Fast Response • Humas WOKE SMPIT DQM Putri</p>
                                     </div>
                                 </div>
                                 <p className="text-sm text-wk-muted mb-6 leading-relaxed">

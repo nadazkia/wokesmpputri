@@ -124,7 +124,7 @@ const Schedule = () => {
                     </h2>
                     <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                         {SITE_CONFIG.festivalName} dilaksanakan 4 hari pada{" "}
-                        {SITE_CONFIG.dates}. Lomba eksternal untuk SD/MI dan SMP/MTs
+                        {SITE_CONFIG.dates}. Lomba untuk SD/MI dan SMP/MTs
                         dilaksanakan pada 20-22 Januari 2027.
                     </p>
                 </motion.div>
